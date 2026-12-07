@@ -10,6 +10,7 @@ from httpx import TimeoutException as HttpxTimeoutError
 from bs4 import BeautifulSoup, Tag
 from pydantic import ValidationError
 
+from torznab_indexes_api.core.config.settings import get_settings
 from torznab_indexes_api.core.clients.base_client import BaseClient
 from torznab_indexes_api.core.utils import to_kebab
 from torznab_indexes_api.schemas.tgx_schemas import TgxItemSchema
@@ -217,7 +218,7 @@ class TGxClientOld(BaseClient):
 
 class TGxClient(BaseClient):
     name = "tgx"
-    base_url = "https://torrentgalaxy.one"
+    base_url = get_settings().tgx_base_url
 
     async def parse_torrent_data(self, torrent_url: str) -> dict:
         results = {}
